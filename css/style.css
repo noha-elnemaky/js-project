@@ -1,0 +1,165 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root{
+    --bg:#f0e1f4;
+    --p-color:#4B1D96;
+    --s-color:#D8B4FE;
+    --text:#1E1B4B;
+    --a-color:#EC4899;
+    --highlight:#8B5CF6;
+    --del-color:#D96B7B;
+
+    --font-heading:"Space Grotesk", sans-serif;
+    --font-body: "Inter", sans-serif;
+}
+body{
+    min-height: 100vh;
+    position: relative;
+    font-family: var(--font-body);
+    color: var(--text);
+    /* padding-top:120px ; */
+    background-color: var(--bg);
+    overflow-x: hidden;
+}
+h1,h2,h3,h4,h5,h6{
+    font-family: var(--font-heading);
+}
+header{
+    width: 96%;
+    margin: 10px auto 0;
+    background-color: var(--s-color);
+    top: 10px;
+    position: sticky;
+    z-index: 20;
+}
+header a:hover{
+    color: var(--highlight);
+}
+#form-wrap{
+    width: 100%;
+    max-width: 600px;
+    padding: 30px;
+    margin: auto;
+    border-radius: 14px;
+    background-color: var(--bg);
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.4);
+}
+#form-wrap h2{  
+    font-size: 34px;
+    font-weight: 600;
+}
+.formGroup{
+    position: relative;
+}
+.formGroup label{
+    position:absolute ;
+    color: #8d8d8d;
+    pointer-events: none;
+    background-color:transparent;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    padding: 0px 5px;
+    transition: transform 0.2s, top 0.2s, color 0.2s, background-color 0.2s;
+}
+.formGroup input{
+    padding: 5px 15px;
+    font-size: 1.25rem;
+    border-radius: 8px;
+    background-color: var(--bg);
+    border: solid 0.5px #8d8d8d;
+    letter-spacing: 1px;
+    width: 100%;
+}
+.formGroup input:focus,
+.formGroup input:valid {
+    outline: none;
+    border: solid 1px var(--highlight);
+}
+.formGroup input:focus ~ label,
+.formGroup input:valid ~ label {
+    top: 0;
+    transform: translate(-10%,-60%) scale(0.8);
+    background-color: var(--bg);
+    color: var(--highlight);
+    font-weight: bold;
+}
+.formGroup .showPass{
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-48%);
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--text);
+    font-size: 14px;
+    display: none;
+}
+.showPass:hover{
+    color: var(--highlight);
+}
+input::-ms-reveal,
+input::-ms-clear{
+    display: none;
+}
+input[type = "password"],
+input[type = "text"]{
+    padding-right: 30px;
+}
+#form-wrap button:not(.showPass),
+#form-wrap button:not(.showPass):focus {
+    font-size: 1.25rem;
+    font-family: var(--font-heading);
+    padding: 5px 25px;
+    border-radius: 0.7rem;
+    background-color:var(--highlight);
+    border: none;
+    border-bottom: 2px solid var(--text);
+    box-shadow: 0px 1px 3px 0px rgba(14, 0, 26, 0.681);
+    transition:transform ease-in 0.1s , box-shadow ease-out 0.1s;
+    transform: translate(0, -0.6px);
+    cursor: pointer;
+}
+
+#form-wrap button:not(.showPass):active {
+    transform: translate(0, 0);
+    /* border-bottom: 3px solid var(--navy); */
+    background-color:#7C3AED;
+    box-shadow: none;
+}
+#form-wrap p{
+    font-size: 1.25rem;
+    margin-top: 10px;
+}
+#form-wrap p a{
+    color:var(--highlight);
+}
+#form-wrap p a:hover{
+    text-decoration: underline;
+}
+
+
+.product .fa-heart.is-favorite{
+    color: var(--p-color);
+}
+.product .fa-heart.fav-animate{
+    animation: fav 0.3s ease-out;
+}
+@keyframes fav {
+    50%{
+        font-size: 28px;
+    }
+}
+
+.product > img{
+    object-fit: contain;
+    border-radius: 1rem;
+    /* background-color: #f4ebfe; */
+}
+.fav-products-header:hover hr{
+    width: 30%;
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>
+            TechHub-Cart
+        </title>  
+        <link rel="icon" href="images/logohead.png" type="image/png" >
+        <link rel="stylesheet" href="css/all.css">
+        <link rel="stylesheet" href="css/style.css">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    </head>
+    <body>
+        <header class="h-18 rounded-full shadow-lg">
+            <div class="container w-[90%] m-auto h-16 flex justify-between items-center ">
+                <a href="index.html" class="block"><img class="w-[9rem]" src="images/logo.png" alt=""></a>
+                <nav>
+                    <ul id="loginBtns" class="flex h-12 items-center gap-4 text-lg">
+                        <li id="login"><a href="login.html">Sign In</a></li>
+                        <li id="register"><a href="register.html">Sign up</a></li>
+                    </ul>
+                    <ul id="loggedInUser" style="display: none;" class="flex h-12 items-center gap-4 text-lg">
+                        <li id="hello">Hello, <a href="#" id="user"></a></li>
+                        <li><i class="fa-solid fa-shopping-cart text-lg relative">
+                            <div id="cartCounter" class="bg-red-600 text-white rounded-full  min-w-4 h-4 text-[10px] px-1 items-center justify-center absolute -top-1 -right-2 hidden"></div>
+                        </i></li>
+                        <li><button id="logoutBtn" class="bg-[var(--highlight)] text-white py-2 px-6 rounded-full hover:bg-[var(--a-color)]">Log out</button></li>
+                    </ul>
+                </nav>  
+            </div>
+        </header>
+        <aside id="cart" class="fixed overflow-y-auto max-h-[80vh] z-30 top-16 right-0 w-[300px] max-w-[80vw] bg-white shadow-neutral-300 shadow-lg rounded-lg p-4 translate-x-[110%] transition-transform duration-300">
+            <h2 class="text-xl font-bold mb-4">Shopping Cart</h2>
+            <ul id="cartItems" class="mb-4">
+            </ul>
+            <div id="cartTotal" class="sticky -bottom-4 bg-white p-4">
+                <h3>Sub total = $<span id="subTotal"></span></h3>
+                <button id="cartBtn" class="bg-[var(--highlight)] text-white py-1 px-3 rounded-full hover:bg-[var(--a-color)] text-md">
+                    View Cart
+                </button>
+            </div>
+        </aside>
+        <section class="home mt-12">
+            <div class="container px-[25px] m-auto">
+                <ul id="cartProductsMenu" class="w-full grid grid-cols-1 lg:grid-cols-2 justify-items-center gap-4">
+                    
+                </ul>
+                <h2 class="text-center text-3xl font-bold my-8">Total Price: $<span id="totalAmount"></span></h2>
+                <button id="checkoutBtn" class="bg-[var(--highlight)] text-white py-2 px-3 rounded-xl hover:bg-[var(--a-color)] text-2xl block m-auto">
+                    Go to Checkout
+                </button>
+                <hr class="my-8 border-[var(--s-color)]">
+                <div class="fav-products-header">
+                    <h2 class="text-center text-3xl font-bold my-8 ">Favorite Products</h2>
+                    <hr class="my-8 border-2 border-[var(--highlight)] rounded-full container w-[10%] m-auto -mt-6 transition-all duration-300">
+                </div>
+                <div id="fav-products-menu" class="w-full py-2 flex justify-center md:justify-start items-center overflow-x-auto gap-4">
+                </div>
+            </div>
+        </section>
+        <script src="js/script.js"></script>
+    </body>
+</html>
