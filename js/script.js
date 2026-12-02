@@ -27,16 +27,25 @@ if(currentUser){
     document.getElementById("user").innerText = currentUser.firstName;
 }
 let logoutBtn = document.getElementById("logoutBtn");
-if(logoutBtn){
-    logoutBtn.addEventListener("click",()=>{
-        if(confirm("Are you sure you want to log out?")){
-            document.querySelectorAll("#products-menu .fa-heart").forEach(icon=>{
-                icon.classList.remove("fa-solid", "is-favorite", "fav-animate");
-                icon.classList.add("fa-regular");
-            });
+let hiddenLogoutBtn = document.getElementById("hiddenlogoutBtn");
+let logoutButtons = [logoutBtn, hiddenLogoutBtn];
+let hiddenLogoutIcon = document.getElementById("hiddenLogoutLi");
+if(hiddenLogoutIcon){
+    hiddenLogoutIcon.addEventListener("click",()=>{
+        hiddenLogoutBtn.style.display = hiddenLogoutBtn.style.display === "block" ? "none" : "block";
+    });
+}
+if(logoutBtn || hiddenLogoutBtn){
+    logoutButtons.forEach(btn=>{
+        btn.addEventListener("click",()=>{
+            if(confirm("Are you sure you want to log out?")){
+                document.querySelectorAll("#products-menu .fa-heart").forEach(icon=>{
+                    icon.classList.remove("fa-solid", "is-favorite", "fav-animate");
+                    icon.classList.add("fa-regular");
+                });
             localStorage.removeItem("currentUser");
             window.location.href = "login.html";}
-    })
+    })})
 }
 ///////////////////////////////////////////products
 class Product{
@@ -70,8 +79,8 @@ let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
 let productsContainer = document.getElementById("products-menu");
 function displayProducts(products, productsContainer){
     let productsHtml = products.map((product)=>{
-        return `<div id="${product.id}" class="product space-y-2 shrink-0 bg-[#FBF5E7] rounded-2xl shadow-sm overflow-hidden  w-[350px] relative border border-[#ddd] shadow-neutral-400 hover:border-[var(--highlight)] hover:shadow-xl hover:-translate-y-1 duration-300 mb-4  will-change-transform" >
-                        <img src="${product.image}" alt="${product.description}" class="size-[350px] hover:scale-[1.03] transition-all duration-300">
+        return `<div id="${product.id}" class="product space-y-2 shrink-0 bg-[#FBF5E7] rounded-2xl shadow-sm overflow-hidden w-full max-w-[350px] relative border border-[#ddd] shadow-neutral-400 hover:border-[var(--highlight)] hover:shadow-xl hover:-translate-y-1 duration-300 mb-4  will-change-transform" >
+                        <img src="${product.image}" alt="${product.description}" class="w-full h-[350px] hover:scale-[1.03] transition-all duration-300">
                         <i id="favIcon" class="${currentUser && favorites.includes(product.id) ? "fa-solid is-favorite" : "fa-regular"} fa-heart text-[var(--highlight)] text-2xl text-center leading-10 bg-transparent size-10 rounded-full absolute top-2 right-4 cursor-pointer"></i>
                         <div class="product-info space-y-2 py-4 px-8  text-center">
                             <h2 class="font-bold text-lg">${product.name}</h2>

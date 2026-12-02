@@ -31,7 +31,7 @@ header{
     width: 96%;
     margin: 10px auto 0;
     background-color: var(--s-color);
-    top: 10px;
+    top: 20px;
     position: sticky;
     z-index: 20;
 }

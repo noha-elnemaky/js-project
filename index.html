@@ -24,15 +24,19 @@
                         <li id="register"><a href="register.html">Sign up</a></li>
                     </ul>
                     <ul id="loggedInUser" style="display: none;" class="flex h-12 items-center gap-4 text-lg">
-                        <li id="hello">Hello, <a href="#" id="user"></a></li>
+                        <li id="hello" class="hidden sm:block">Hello, <a href="#" id="user"></a></li>
                         <li><i class="fa-solid fa-shopping-cart text-lg relative">
                             <div id="cartCounter" class="bg-red-600 text-white rounded-full  min-w-4 h-4 text-[10px] px-1 items-center justify-center absolute -top-1 -right-2 hidden"></div>
                         </i></li>
-                        <li><button id="logoutBtn" class="bg-[var(--highlight)] text-white py-2 px-6 rounded-full hover:bg-[var(--a-color)]">Log out</button></li>
+                        <li class="hidden sm:block"><button id="logoutBtn" class="bg-[var(--highlight)] text-white py-2 px-6 rounded-full hover:bg-[var(--a-color)]">Log out</button></li>
+                        <li id="hiddenLogoutLi" class="sm:hidden">
+                            <i class="fa-regular fa-user text-lg"></i>
+                        </li>
                     </ul>
                 </nav>  
             </div>
         </header>
+        <button id="hiddenlogoutBtn" class="hidden bg-[var(--highlight)] text-white py-2 w-[85%] mt-6 m-auto rounded-full hover:bg-[var(--a-color)]">Log out</button>
         <aside id="cart" class="fixed overflow-y-auto max-h-[80vh] z-30 top-16 right-0 w-[300px] max-w-[80vw] bg-white shadow-lg rounded-lg p-4 translate-x-[110%] transition-transform duration-300">
             <h2 class="text-xl font-bold mb-4">Shopping Cart</h2>
             <ul id="cartItems" class="mb-4">
