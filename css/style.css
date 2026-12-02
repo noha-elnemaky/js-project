@@ -158,7 +158,7 @@ input[type = "text"]{
 .product > img{
     object-fit: contain;
     border-radius: 1rem;
-    /* background-color: #f4ebfe; */
+    /* background-color: rgba(208, 195, 214, 0.494); */
 }
 .fav-products-header:hover hr{
     width: 30%;
