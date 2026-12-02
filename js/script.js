@@ -80,7 +80,7 @@ let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
 let productsContainer = document.getElementById("products-menu");
 function displayProducts(products, productsContainer){
     let productsHtml = products.map((product)=>{
-        return `<div id="${product.id}" class="product space-y-2 shrink-0 bg-[rgba(208,195,214,0.494)] rounded-2xl shadow-sm overflow-hidden w-full max-w-[350px] relative border border-[#ddd] shadow-neutral-400 hover:border-[var(--highlight)] hover:shadow-xl hover:-translate-y-1 duration-300 mb-4 will-change-transform" >
+        return `<div id="${product.id}" class="product space-y-2 shrink-0 bg-[var(--s-color)] rounded-2xl shadow-sm overflow-hidden w-full max-w-[350px] relative border border-[#ddd] shadow-neutral-400 hover:border-[var(--highlight)] hover:shadow-xl hover:-translate-y-1 duration-300 mb-4 will-change-transform" >
                         <img src="${product.image}" alt="${product.description}" class="w-full h-[350px] hover:scale-[1.03] transition-all duration-300">
                         <i id="favIcon" class="${currentUser && favorites.includes(product.id) ? "fa-solid is-favorite" : "fa-regular"} fa-heart text-[var(--highlight)] text-2xl text-center leading-10 bg-transparent size-10 rounded-full absolute top-2 right-4 cursor-pointer"></i>
                         <div class="product-info space-y-2 py-4 px-8  text-center">
@@ -167,7 +167,7 @@ function displayFavorites(favorites){
     }   
     let favoriteProducts = allProducts.filter(product => favorites.includes(product.id));
     let favoriteProductsHtml = favoriteProducts.map((product)=>{
-        return `<div id="${product.id}" class="product space-y-2 pb-4 mb-7 shrink-0 rounded-2xl shadow-lg overflow-hidden bg-[rgba(208,195,214,0.494)] w-[300px] relative will-change-transform hover:shadow-2xl border hover:border-[var(--highlight)] hover:translate-y-[-3px] duration-300" >
+        return `<div id="${product.id}" class="product space-y-2 pb-4 mb-7 shrink-0 rounded-2xl shadow-lg overflow-hidden bg-[var(--s-color)] w-[300px] relative will-change-transform hover:shadow-2xl border hover:border-[var(--highlight)] hover:translate-y-[-3px] duration-300" >
                         <img src="${product.image}" alt="${product.description}" class="w-full h-[200px] hover:scale-[1.03] transition-all duration-300">
                         <div class="product-info space-y-3 pb-2 px-8 text-center">
                             <h2 class="font-bold">${product.name}</h2>
@@ -357,7 +357,7 @@ function displayCart(cart, cartContainer){
     }
     else{
         let cartItemsHtml = cart.map((product)=>{
-            return `<li id="cartItemTemplate" class="w-[85%] shadow-sm hover:shadow-xl bg-[rgba(208,195,214,0.494)] border border-[#ddd] hover:border-[var(--highlight)] hover:-translate-y-1 duration-300 p-6 mb-4 rounded-2xl will-change-transform">
+            return `<li id="cartItemTemplate" class="w-[85%] shadow-sm hover:shadow-xl bg-[var(--s-color)] border border-[#ddd] hover:border-[var(--highlight)] hover:-translate-y-1 duration-300 p-6 mb-4 rounded-2xl will-change-transform">
                         <div class="flex justify-between items-center mb-2 flex-wrap gap-3">
                             <img src="${product.image}" alt="${product.description}" class="cart-item-image size-28 object-cover rounded-xl mr-2">
                             <div class="space-y-2 flex-1">
